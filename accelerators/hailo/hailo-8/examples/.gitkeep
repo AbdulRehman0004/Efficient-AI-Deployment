@@ -1,0 +1,10 @@
+# Examples Directory
+
+This directory will contain practical examples for Hailo-8 deployment.
+
+Coming soon:
+- Image classification example
+- Object detection with YOLOv5
+- Real-time video processing
+- Multi-stream inference
+- Custom model deployment
