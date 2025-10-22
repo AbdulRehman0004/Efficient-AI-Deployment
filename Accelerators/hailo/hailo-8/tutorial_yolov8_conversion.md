@@ -1,25 +1,4 @@
--- Things to be discussed:
 
-Pre-requists:
-Download the latest DataFlow compiler file from the hailo software developer website 
-
-Problem without using ModelZoo:
-In the Ultralytics Yolov8s, after the detection head the output is post-process the raw data and we utlized the nms for final results. The part of the model that process the raw output contain functions that cannot be directly convertable if it not contain in neural network it selfs. To be specific The sub() function in the layer that process raw output is not convertable. So, when we used model zoo it has this information already default so it knows which layer to skip for yolov8s and what nodes need to be declared as output nodes during parser. But if you want to make some changes in the architecture you may cannot directly use the model zoo because it doesn't have correct information of your modified model. You will need to process it by yourself.
-
-Solution to do it:
-
-The solution to overcome these type of challenges is to use codes to convert the custom models. I will explain for yolov8s but you can use the same concepts for many other models. 
-First we will convert the custom_yolov8s.pt to custom_yolov8s.onnx using ultralytics.
-Then we will use the neutron.app to check the output nodes and for yolov8s we know that it would be detect head 6 nodes. The names are  start_node_names=['images'] and end_node_names=["/model/model.22/cv2.0/cv2.0.2/Conv', '/model/model.22/cv3.0/cv3.0.2/Conv', '/model/model.22/cv2.1/cv2.1.2/Conv','/model/model.22/cv3.1/cv3.1.2/Conv', '/model/model.22/cv2.2/cv2.2.2/Conv', '/model/model.22/cv3.2/cv3.2.2/Conv'"]. 
-To deal the rest of the things such as normalization, if we need some architectural changes many operations are given need to refer the documentation of data flow compiler hailo8, add nms layer. We can do all of it using the model script that we will use at the time of optimization and callibration.
-
-During optimization we need to callibrate it and the minimum images that are suggested will be 1024. And than we can also compare score before and after optimization. 
-
-After it, the hef conversion has been made.
-                     
-
-Challenges and Limitation:
-While to see what model can be convert the hailo dataflow compiler document need to be go through. They have mentioned that what are the functions of torch or tf are converstable and what are activation functions are available. 
 # Custom YOLOv8s → Hailo Dataflow Compiler (Hailo-8) Conversion Notes
 
 This document explains the practical steps and caveats when converting a **custom Ultralytics YOLOv8s** model to Hailo’s **Dataflow Compiler (DFC)** pipeline—especially when you are **not** using the Hailo Model Zoo and need to control output nodes and post-processing yourself.
