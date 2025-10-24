@@ -128,6 +128,15 @@ Consult the **Hailo DFC v3.32.0 User Guide** for the exact supported and restric
 
 ---
 
+## Next Steps in This Repo
+
+- `codes/parsing.py` — parse your ONNX export into a HAR with explicit detection-head outputs. Update the ONNX/path constants near the top before running.
+- `codes/calibrating_model.py` — prepare the calibration tensor set, attach normalization + NMS via a model script, and save the quantized HAR. Point the script at your calibration dataset, parsed HAR, and preferred NMS JSON.
+- `codes/compilation.py` — compile the quantized HAR into an HEF for deployment and save a compiled HAR checkpoint.
+- `resources/yolov8s_original_nms_config.json` / `resources/yolov8s_modified_nms_config.json` — examples that show how decoder layer names must track any model edits. Use them as templates when you inspect the graph and need to update the post-processing config.
+
+---
+
 ## Notes & Tips
 
 - These notes are validated with **Hailo Dataflow Compiler v3.32.0**.  
