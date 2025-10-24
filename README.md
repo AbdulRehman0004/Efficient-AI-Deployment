@@ -1,4 +1,6 @@
-# Hardware-Cookbook
+# Hardware-Cookbook: Custom YOLOv8s → Hailo-8 Conversion Guide
+
+This repository documents a full, reproducible workflow for taking a **custom Ultralytics YOLOv8s** model and converting it into a deployable **Hailo-8** pipeline using the **Hailo Dataflow Compiler (DFC)**. If you are searching for terms like “custom YOLOv8s Hailo conversion”, “YOLOv8s DFC tutorial”, or “YOLOv8 Hailo pipeline”, this cookbook is designed to walk you through every stage—from ONNX export and graph parsing to calibration, quantization, and HEF compilation.
 
 ## How to Use This Repo
 - Start with `Accelerators/hailo/hailo-8/tutorial_yolov8_conversion.md` for the high-level problem statement, solution walkthrough, and operator limitations for custom YOLOv8s → Hailo-8 conversions.
