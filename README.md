@@ -31,3 +31,7 @@ cookbooks/
     ├── scripts/       parse.py, calibrate.py, compile.py
     └── resources/     sample NMS configuration files
 ```
+
+## License
+
+[MIT](LICENSE)
